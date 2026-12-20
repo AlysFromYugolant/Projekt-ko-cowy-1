@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "moj_skrypt"
-version = "0.0.4"
+version = "0.0.5"
 
 [project.scripts]
 moj_skrypt = "moj_skrypt:main"
