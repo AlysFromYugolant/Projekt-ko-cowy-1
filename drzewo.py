@@ -60,3 +60,15 @@ def zmień_nazwę_liścia(drzewo, stara, nowa):
     for liść in drzewo.liście():     #przejdź po każdym liściu z listy
         if liść.nazwa == stara:      #czy liść ma starą nazwę
             liść.nazwa = nowa
+
+def drzewo_na_napis(węzeł):         #zamienia drzewo (obiekty Węzeł) z powrotem na napis Newick, bez średnika
+    if węzeł.czy_liść():
+        return węzeł.nazwa                           #liść - sama nazwa
+    napisy_dzieci = []                               #zbieranie napisów dzieci
+    for dziecko in węzeł.dzieci:
+        napisy_dzieci.append(drzewo_na_napis(dziecko))   #rekurencja - napis każdego dziecka
+    return "(" + ",".join(napisy_dzieci) + ")"       #sklejenie dzieci przecinkami w nawiasach
+
+
+def drzewo_na_newick(drzewo):       #zamienia drzewo na newick (ze średnikiem na końcu)
+    return drzewo_na_napis(drzewo) + ";"

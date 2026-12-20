@@ -1,5 +1,5 @@
 import pytest
-from drzewo import parsuj_drzewo_manualne, zmień_nazwę_liścia
+from drzewo import parsuj_drzewo_manualne, zmień_nazwę_liścia, drzewo_na_newick
 
 def test_parser_czyta_liście():
     drzewo = parsuj_drzewo_manualne("((a,c),b);")        #drzewo z napisu
@@ -20,3 +20,12 @@ def test_zmiana_nazwy_liścia():
     zmień_nazwę_liścia(drzewo, "a", "z")                 #zamieniamy a na z
     nazwy = [liść.nazwa for liść in drzewo.liście()]
     assert nazwy == ["z", "c", "b"]
+
+def test_drzewo_na_newick_odtwarza_napis():
+    drzewo = parsuj_drzewo_manualne("((a,c),b);")
+    assert drzewo_na_newick(drzewo) == "((a,c),b);"
+
+def test_zmiana_etykiety_i_zapis():
+    drzewo = parsuj_drzewo_manualne("((a,c),b);")
+    zmień_nazwę_liścia(drzewo, "a", "z")
+    assert drzewo_na_newick(drzewo) == "((z,c),b);"
