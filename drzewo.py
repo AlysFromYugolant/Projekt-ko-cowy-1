@@ -54,3 +54,9 @@ def wczytaj_wezel(tekst, pozycja):      #czyta jeden węzeł, zwraca węzeł i m
     if not nazwa:
         raise ValueError("Liść bez nazwy")
     return Węzeł(nazwa), pozycja
+
+
+def zmień_nazwę_liścia(drzewo, stara, nowa):
+    for liść in drzewo.liście():     #przejdź po każdym liściu z listy
+        if liść.nazwa == stara:      #czy liść ma starą nazwę
+            liść.nazwa = nowa

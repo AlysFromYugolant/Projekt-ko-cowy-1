@@ -1,5 +1,5 @@
 import pytest
-from drzewo import parsuj_drzewo_manualne
+from drzewo import parsuj_drzewo_manualne, zmień_nazwę_liścia
 
 def test_parser_czyta_liście():
     drzewo = parsuj_drzewo_manualne("((a,c),b);")        #drzewo z napisu
@@ -14,3 +14,9 @@ def test_spacje():
 def test_parser_odrzuca_zly_napis():
     with pytest.raises(ValueError):
         parsuj_drzewo_manualne("((a,c),b;")              #brakuje nawiasu
+
+def test_zmiana_nazwy_liścia():
+    drzewo = parsuj_drzewo_manualne("((a,c),b);")        #budowanie drzewa
+    zmień_nazwę_liścia(drzewo, "a", "z")                 #zamieniamy a na z
+    nazwy = [liść.nazwa for liść in drzewo.liście()]
+    assert nazwy == ["z", "c", "b"]
